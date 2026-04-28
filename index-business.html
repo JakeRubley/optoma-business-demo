@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optoma USA | Business Solutions on Amazon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   OPTOMA USA AMAZON BRAND STORE - BUSINESS EDITION
+   Enterprise-Grade Storefront | CloudCare / A5 IT
+   ═══════════════════════════════════════════════════════════════ */
+
+/* DESIGN TOKENS */
+:root {
+  --optoma-black: #000000;
+  --optoma-white: #FFFFFF;
+  --optoma-blue: #CC2229;
+  --optoma-blue-light: #E03038;
+  --optoma-blue-dark: #A81B21;
+  --optoma-accent: #CC2229;
+  --optoma-gray-900: #ffffff;
+  --optoma-gray-800: #f7f7f7;
+  --optoma-gray-700: #eeeeee;
+  --optoma-gray-600: #e0e0e0;
+  --optoma-gray-500: #cccccc;
+  --optoma-gray-400: #999;
+  --optoma-gray-300: #555;
+  --optoma-gray-200: #333;
+  --optoma-gray-100: #f5f5f5;
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.2s var(--ease-out-expo);
+  --transition-med: 0.4s var(--ease-out-expo);
+  --transition-slow: 0.7s var(--ease-out-expo);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 48px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 40px rgba(204,34,41,0.25);
+  --max-w: 1400px;
+}
+
+/* RESET & BASE */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--optoma-gray-900);
+  color: #1a1a1a;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f0f0f0; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--optoma-blue); }
+
+/* ═══════════════════════════════════════════════════════════════
+   AMAZON BUSINESS PRIME HEADER
+   ═══════════════════════════════════════════════════════════════ */
+.amz-header {
+  background: #131921;
+  position: relative;
+  z-index: 100;
+}
+.amz-topbar {
+  display: flex;
+  align-items: center;
+  padding: 6px 16px;
+  gap: 12px;
+}
+.amz-logo-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding-right: 8px;
+  flex-shrink: 0;
+}
+.amz-logo-wrap .amz-biz {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: #00a8e1;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+.amz-logo-wrap .amz-prime-txt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  margin-left: 3px;
+  letter-spacing: -0.3px;
+}
+.amz-deliver {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #ccc;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.amz-deliver .pin { font-size: 16px; color: white; }
+.amz-deliver .loc-line1 { color: #aaa; font-size: 11px; }
+.amz-deliver .loc-line2 { color: white; font-weight: 700; font-size: 13px; }
+.amz-search {
+  flex: 1;
+  display: flex;
+  height: 38px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.amz-search select {
+  background: #e6e6e6;
+  border: none;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #555;
+  border-right: 1px solid #ccc;
+  border-radius: 6px 0 0 6px;
+}
+.amz-search input {
+  flex: 1;
+  border: none;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+  color: #111;
+}
+.amz-search .search-btn {
+  background: #febd69;
+  color: #333;
+  padding: 0 14px;
+  font-size: 18px;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.amz-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.amz-right-item {
+  white-space: nowrap;
+  font-size: 12px;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.amz-right-item:hover { color: white; }
+.amz-right-item .top-label { font-size: 11px; color: #aaa; }
+.amz-right-item .bot-label { font-weight: 700; color: white; font-size: 13px; }
+.amz-cart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.amz-cart svg { width: 30px; height: 26px; fill: white; }
+.amz-cart-count {
+  position: absolute;
+  top: -4px;
+  right: 18px;
+  background: var(--optoma-blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.amz-cart-text { font-weight: 700; color: white; font-size: 14px; }
+
+/* BOTTOM NAV ROW */
+.amz-subnav {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #232f3e;
+  height: 38px;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.amz-subnav::-webkit-scrollbar { display: none; }
+.amz-subnav a {
+  white-space: nowrap;
+  font-size: 13px;
+  color: #ddd;
+  padding: 8px 10px;
+  transition: color 0.15s;
+  font-weight: 500;
+}
+.amz-subnav a:hover { color: white; }
+.amz-subnav .hamburger { font-size: 18px; margin-right: 4px; }
+.amz-bp-badge {
+  display: inline-block;
+  background: #00a8e1;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STORE HEADER & NAVIGATION
+   ═══════════════════════════════════════════════════════════════ */
+.store-header {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.store-header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 56px;
+}
+.store-logo img {
+  height: 28px;
+  margin-right: 32px;
+}
+.store-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+}
+.store-nav .nav-item {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #333;
+  cursor: pointer;
+  padding: 18px 14px;
+  transition: color var(--transition-fast);
+}
+.store-nav .nav-item:hover,
+.store-nav .nav-item.active { color: var(--optoma-blue); }
+.store-nav .nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  background: var(--optoma-blue);
+  border-radius: 3px 3px 0 0;
+}
+.store-nav .nav-item a { color: inherit; }
+.nav-arrow { font-size: 8px; margin-left: 4px; opacity: 0.5; }
+
+/* DROPDOWN */
+.store-nav .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  min-width: 220px;
+  padding: 8px 0;
+  z-index: 100;
+}
+.store-nav .nav-item:hover .dropdown { display: block; }
+.store-nav .dropdown a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #333;
+  transition: all var(--transition-fast);
+}
+.store-nav .dropdown a:hover {
+  background: #f5f5f5;
+  color: var(--optoma-blue);
+  padding-left: 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 85vh;
+  min-height: 500px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.hero-bg video, .hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(204,34,41,0.2) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: 100%;
+  text-align: left;
+  padding: 80px 48px;
+}
+.hero-logo {
+  height: 40px;
+  margin-bottom: 32px;
+  filter: brightness(0) invert(1);
+  animation: fadeInUp 0.8s ease both;
+}
+.hero-video { width: 100%; height: 100%; object-fit: cover; }
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  max-width: 800px;
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+.hero-tagline .highlight { color: var(--optoma-blue-light); }
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all var(--transition-fast);
+}
+.btn-primary {
+  background: var(--optoma-blue);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--optoma-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(204,34,41,0.4);
+}
+.btn-outline {
+  border: 2px solid rgba(255,255,255,0.4);
+  color: white;
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgba(255,255,255,0.6);
+  animation: fadeIn 1s 1s ease both;
+}
+.scroll-hint span {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 12px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.scroll-hint span::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  background: white;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: pulse 2s infinite;
+}
+.scroll-hint p { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; }
+
+/* ═══════════════════════════════════════════════════════════════
+   STATS BAR
+   ═══════════════════════════════════════════════════════════════ */
+.stats-bar {
+  background: #131921;
+  padding: 40px 24px;
+}
+.stats-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--optoma-blue);
+}
+.stat-label {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CAROUSEL
+   ═══════════════════════════════════════════════════════════════ */
+.carousel-section {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.5/1;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.7s var(--ease-out-expo);
+  height: 100%;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.carousel-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+}
+.slide-caption {
+  position: absolute;
+  bottom: 48px;
+  left: 48px;
+  z-index: 2;
+  max-width: 600px;
+}
+.slide-caption-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+}
+.slide-caption-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+.carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.carousel-dot.active {
+  background: var(--optoma-blue);
+  transform: scale(1.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTIONS
+   ═══════════════════════════════════════════════════════════════ */
+.section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--optoma-blue);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  max-width: 700px;
+}
+.section-desc {
+  font-size: 15px;
+  color: #666;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRODUCT GRID
+   ═══════════════════════════════════════════════════════════════ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.product-card {
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-med);
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--optoma-blue);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+.product-img {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #fafafa;
+}
+.product-img img {
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform var(--transition-med);
+}
+.product-card:hover .product-img img { transform: scale(1.05); }
+.product-info {
+  padding: 16px;
+}
+.product-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #0F1111;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.stars { color: #FFA41C; font-size: 14px; letter-spacing: -1px; }
+.rating-count { color: #007185; font-size: 12px; }
+.product-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--optoma-blue);
+}
+.product-price .was {
+  font-size: 13px;
+  font-weight: 400;
+  color: #888;
+  text-decoration: line-through;
+  margin-left: 8px;
+}
+.prime-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #00485d;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BRAND STORY
+   ═══════════════════════════════════════════════════════════════ */
+.brand-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.brand-story-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VIDEO SECTION
+   ═══════════════════════════════════════════════════════════════ */
+.video-section {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.video-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+}
+.video-container video {
+  width: 100%;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CATEGORY TILES
+   ═══════════════════════════════════════════════════════════════ */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.category-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-med);
+}
+.category-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.category-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.category-tile:hover img { transform: scale(1.08); }
+.category-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+.category-tile-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.category-tile-count {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* PAGE FADE */
+#page-content {
+  transition: opacity 0.25s ease;
+}
+#page-content.fade-out { opacity: 0; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PAGE BANNER
+   ═══════════════════════════════════════════════════════════════ */
+.page-banner {
+  position: relative;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+.page-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+}
+.page-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.page-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+.page-banner-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HUB PAGE - LARGE CATEGORY CARDS
+   ═══════════════════════════════════════════════════════════════ */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.hub-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-med);
+}
+.hub-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 64px rgba(204,34,41,0.2);
+}
+.hub-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+.hub-card:hover img { transform: scale(1.08); }
+.hub-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  transition: background var(--transition-med);
+}
+.hub-card:hover .hub-card-overlay {
+  background: linear-gradient(180deg, transparent 20%, rgba(204,34,41,0.15) 60%, rgba(0,0,0,0.9) 100%);
+}
+.hub-card-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+.hub-card-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 16px;
+}
+.hub-card-cta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--optoma-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-card-cta .arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+.hub-card:hover .hub-card-cta .arrow { transform: translateX(6px); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FEATURES STRIP
+   ═══════════════════════════════════════════════════════════════ */
+.features-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  padding: 60px 24px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.feature-item {
+  text-align: center;
+}
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  transition: all var(--transition-med);
+}
+.feature-item:hover .feature-icon {
+  background: rgba(204,34,41,0.12);
+  transform: translateY(-4px);
+}
+.feature-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #444;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BREADCRUMB
+   ═══════════════════════════════════════════════════════════════ */
+.breadcrumb {
+  padding: 16px 24px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  font-size: 12px;
+  color: #888;
+}
+.breadcrumb a {
+  color: #007185;
+  transition: color var(--transition-fast);
+}
+.breadcrumb a:hover { color: var(--optoma-blue); }
+.breadcrumb .sep { margin: 0 8px; opacity: 0.4; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════ */
+.footer {
+  background: #131921;
+  border-top: 1px solid #e0e0e0;
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+.footer-logo {
+  height: 28px;
+  margin: 0 auto 20px;
+  opacity: 0.8;
+}
+.footer-text {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.footer-credit {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-credit span { color: var(--optoma-blue); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(204,34,41,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(204,34,41,0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIFESTYLE STRIP
+   ═══════════════════════════════════════════════════════════════ */
+.lifestyle-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0;
+}
+.lifestyle-strip::-webkit-scrollbar { display: none; }
+.lifestyle-img {
+  flex: 0 0 33.33%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  scroll-snap-align: start;
+  transition: filter var(--transition-fast);
+}
+.lifestyle-img:hover { filter: brightness(1.15); }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .brand-story { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .features-strip { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .category-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr; }
+  .features-strip { grid-template-columns: repeat(2, 1fr); }
+  .hero { height: 70vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     AMAZON BUSINESS PRIME HEADER
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="amz-header">
+  <div class="amz-topbar">
+    <div class="amz-logo-wrap">
+      <span class="amz-biz">business</span>
+      <span class="amz-prime-txt">prime</span>
+    </div>
+    <div class="amz-deliver">
+      <span class="pin">&#128205;</span>
+      <div>
+        <div class="loc-line1">Delivering to Mundelein 60060</div>
+        <div class="loc-line2">Update location</div>
+      </div>
+    </div>
+    <div class="amz-search">
+      <select><option>All</option></select>
+      <input type="text" placeholder="Search Amazon Business" value="Optoma Business" readonly>
+      <button class="search-btn">&#128269;</button>
+    </div>
+    <div class="amz-right">
+      <div class="amz-right-item">EN</div>
+      <div class="amz-right-item">
+        <div class="top-label">Hello, STA</div>
+        <div class="bot-label">Sign in</div>
+      </div>
+      <div class="amz-right-item">
+        <div class="top-label">Returns</div>
+        <div class="bot-label">&amp; Orders</div>
+      </div>
+      <div class="amz-cart">
+        <span class="amz-cart-count">3</span>
+        <svg viewBox="0 0 40 35"><path d="M13.5 30a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm14 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM0 1a1 1 0 0 0 1 1h3.28l.94 2h27.28a1 1 0 0 1 .97 1.24l-3.5 14A1 1 0 0 1 29 20H11l-.44 2H28a1 1 0 1 1 0 2H9.5a1 1 0 0 1-.97-1.24L9.5 19l-3-14H1a1 1 0 0 1-1-1z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="amz-subnav">
+    <a href="#"><span class="hamburger">&#9776;</span> All</a>
+    <a href="#">Business Essentials</a>
+    <a href="#">Same-Day Delivery</a>
+    <a href="#">Climate Pledge Friendly</a>
+    <a href="#">Buy Again</a>
+    <a href="#">Today's Deals</a>
+    <a href="#">Subscribe &amp; Save</a>
+    <a href="#">Projectors &amp; AV</a>
+    <a href="#">Office Electronics</a>
+    <a href="#">Top Categories</a>
+    <a href="#">PCs &amp; Accessories</a>
+    <span style="flex:1"></span>
+    <a href="#">Get same-day delivery</a>
+    <a href="#">Lists</a>
+    <a href="#">Business Prime <span class="amz-bp-badge">Business Prime</span></a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     STORE HEADER & NAVIGATION - BUSINESS ONLY
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="store-header">
+  <div class="store-header-inner">
+    <a href="#home" class="store-logo">
+      <img src="Optoma USA_files/logo-optoma.svg" alt="Optoma" onerror="this.style.display='none'">
+    </a>
+    <nav class="store-nav" id="store-nav">
+      <a href="#home" class="nav-item active" data-page="home">Home</a>
+      <div class="nav-item" data-page="projectors">
+        <a href="#projectors">Business Projectors <span class="nav-arrow">&#9660;</span></a>
+        <div class="dropdown">
+          <a href="#laser">Laser</a>
+          <a href="#proscene">ProScene Installation</a>
+        </div>
+      </div>
+      <div class="nav-item" data-page="displays">
+        <a href="#displays">Displays <span class="nav-arrow">&#9660;</span></a>
+        <div class="dropdown">
+          <a href="#interactive-lcd">Creative Touch Interactive</a>
+          <a href="#led-display">ProScene LED</a>
+        </div>
+      </div>
+      <div class="nav-item" data-page="solutions">
+        <a href="#solutions">Solutions <span class="nav-arrow">&#9660;</span></a>
+        <div class="dropdown">
+          <a href="#corporate">Corporate</a>
+          <a href="#education">Education</a>
+          <a href="#house-of-worship">House of Worship</a>
+        </div>
+      </div>
+      <a href="#accessories" class="nav-item" data-page="accessories">Accessories</a>
+      <a href="#deals" class="nav-item" data-page="deals">Deals</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE CONTENT (SPA CONTAINER)
+     ═══════════════════════════════════════════════════════════════ -->
+<main id="page-content"></main>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <img src="Optoma USA_files/logo-optoma.svg" alt="Optoma" class="footer-logo" style="filter:brightness(0) invert(1)" onerror="this.style.display='none'">
+  <p class="footer-text">Official Optoma USA Business Store on Amazon</p>
+  <p class="footer-text" style="margin-bottom:20px">Professional Projectors, Displays &amp; AV Solutions for Business</p>
+  <p class="footer-credit">Brand Store Demo &mdash; Managed by <span>CloudCare / A5 IT</span></p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   OPTOMA STORE DEMO - BUSINESS EDITION - APPLICATION LOGIC
+   ═══════════════════════════════════════════════════════════════ */
+
+// IMAGE PATH HELPERS
+const AMZ = 'Amazon.com_ Optoma_files';
+const AMZ_BE = 'Amazon.com_ Optoma_ Business & Education_files';
+const OPT = 'Optoma USA_files';
+const OPT_PROJ = 'Projectors _ Optoma USA_files';
+const OPT_CORP = 'Corporate Solutions _ Optoma USA_files';
+const OPT_EDU = 'Education _ Optoma USA_files';
+const OPT_LCD = 'Interactive LCD Displays _ Optoma USA_files';
+const OPT_ACC = 'Accessories _ Optoma USA_files';
+const OPT_LENS = 'Interchangeable Lens _ Optoma USA_files';
+const OPT_LFD = 'Large Format Displays _ Optoma USA_files';
+
+// ═══════════════════════════════════════════════════════════════
+// PRODUCT DATA - BUSINESS LINES & ACCESSORIES ONLY
+// ═══════════════════════════════════════════════════════════════
+const PRODUCTS = {
+  featured: [
+    { name: 'Optoma ZW340e WXGA Laser Business Projector', price: '$749.00', img: `${OPT_PROJ}/50530351-fb4e-4abd-8569-38a61ca14639.jpg`, rating: 4.4, reviews: 567, prime: true, badge: 'BEST SELLER' },
+    { name: 'Optoma Creative Touch 5 Interactive Display 75"', price: '$3,499.00', img: `${AMZ_BE}/41VpYWfjPcL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 189, prime: true },
+    { name: 'Optoma ZK551 5000 Lumen 4K UHD Laser Projector', price: '$4,999.00', img: `${AMZ}/71QvXcXeDdL._AC_UL320_.jpg`, rating: 4.7, reviews: 189, prime: true, badge: 'PRO' },
+    { name: 'Optoma FHDQ130 130" All-in-One dvLED Display', price: '$12,999.00', img: `${AMZ_BE}/71GW+jaJ7jL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.7, reviews: 78, prime: true, badge: 'BEST OF SHOW' },
+    { name: 'Optoma ZU920TNL 9,800 Lumen WUXGA Laser', price: '$6,499.00', img: `${AMZ}/61qxTxjJQNL._AC_UL320_.jpg`, rating: 4.7, reviews: 134, prime: true },
+    { name: 'Optoma Creative Touch 5 - 86" Interactive Display', price: '$4,999.00', img: `${AMZ_BE}/81bZTPvJ6UL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.6, reviews: 234, prime: true, badge: 'NEW' },
+    { name: 'Optoma UHZ58LV 4K UHD Laser Projector', price: '$2,499.00', img: `${AMZ}/71562K-kjeL._AC_UL320_.jpg`, rating: 4.6, reviews: 423, prime: true },
+    { name: 'Optoma ZK1320 13,000 Lumen 4K Laser', price: '$19,999.00', img: `${AMZ}/81QGIZraCLL._AC_UL320_.jpg`, rating: 4.8, reviews: 45, prime: true, badge: 'VENUE' },
+    { name: 'Optoma ZU820TNL 8,800 Lumen WUXGA Laser', price: '$5,499.00', img: `${AMZ}/61F6VgmU3YL._AC_UL320_.jpg`, rating: 4.6, reviews: 198, prime: true },
+    { name: 'Optoma Creative Touch 5 - 65" Interactive Display', price: '$2,499.00', img: `${AMZ_BE}/81G---gYenL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 312, prime: true },
+    { name: 'Optoma FHDQ163 163" All-in-One dvLED Display', price: '$19,999.00', img: `${AMZ_BE}/71s0wjs5cCL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.8, reviews: 34, prime: true },
+    { name: 'Optoma ZK1120 11,500 Lumen 4K Laser', price: '$16,999.00', img: `${AMZ}/61oPsMccOjL._AC_UL320_.jpg`, rating: 4.7, reviews: 56, prime: true },
+    { name: 'Optoma Creative Touch 3 - 75" Interactive Display', price: '$2,299.00', img: `${AMZ_BE}/71jucztBiHL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 145, prime: true },
+    { name: 'Optoma FHDC135 135" dvLED Flip-chip COB Display', price: '$14,999.00', img: `${AMZ_BE}/71l0y3LV8bL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.7, reviews: 56, prime: true },
+    { name: 'Optoma UHZ68 4K UHD Laser Cinema Projector', price: '$1,999.00', img: `${AMZ}/51azU-67XTL._AC_UL320_.jpg`, rating: 4.5, reviews: 2134, prime: true },
+    { name: 'Optoma FHDC108 108" dvLED Flip-chip COB Display', price: '$9,999.00', img: `${AMZ_BE}/7106HapMwtL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.6, reviews: 89, prime: true },
+  ],
+  laser: [
+    { name: 'Optoma ZU920TNL 9,800 Lumen WUXGA Laser', price: '$6,499.00', img: `${AMZ}/61qxTxjJQNL._AC_UL320_.jpg`, rating: 4.7, reviews: 134, prime: true, badge: 'PRO' },
+    { name: 'Optoma ZU820TNL 8,800 Lumen WUXGA Laser', price: '$5,499.00', img: `${AMZ}/61F6VgmU3YL._AC_UL320_.jpg`, rating: 4.6, reviews: 198, prime: true },
+    { name: 'Optoma ZK1320 13,000 Lumen 4K Laser', price: '$19,999.00', img: `${AMZ}/81QGIZraCLL._AC_UL320_.jpg`, rating: 4.8, reviews: 45, prime: true, badge: 'VENUE' },
+    { name: 'Optoma ZK1120 11,500 Lumen 4K Laser', price: '$16,999.00', img: `${AMZ}/61oPsMccOjL._AC_UL320_.jpg`, rating: 4.7, reviews: 56, prime: true },
+    { name: 'Optoma ZK551 5000 Lumen 4K UHD Laser', price: '$4,999.00', img: `${AMZ}/71QvXcXeDdL._AC_UL320_.jpg`, rating: 4.7, reviews: 189, prime: true },
+    { name: 'Optoma ZW340e WXGA Laser Business', price: '$749.00', img: `${OPT_PROJ}/50530351-fb4e-4abd-8569-38a61ca14639.jpg`, rating: 4.4, reviews: 567, prime: true },
+    { name: 'Optoma UHZ58LV 4K UHD Laser Projector', price: '$2,499.00', img: `${AMZ}/71562K-kjeL._AC_UL320_.jpg`, rating: 4.6, reviews: 423, prime: true },
+    { name: 'Optoma UHZ68 4K UHD Laser Cinema Projector', price: '$1,999.00', img: `${AMZ}/51azU-67XTL._AC_UL320_.jpg`, rating: 4.5, reviews: 2134, prime: true },
+  ],
+  proScene: [
+    { name: 'Optoma ZK1320 13,000 Lumen 4K Laser', price: '$19,999.00', img: `${AMZ}/81QGIZraCLL._AC_UL320_.jpg`, rating: 4.8, reviews: 45, prime: true, badge: 'VENUE' },
+    { name: 'Optoma ZK1120 11,500 Lumen 4K Laser', price: '$16,999.00', img: `${AMZ}/61oPsMccOjL._AC_UL320_.jpg`, rating: 4.7, reviews: 56, prime: true },
+    { name: 'Optoma ZU920TNL 9,800 Lumen WUXGA', price: '$6,499.00', img: `${AMZ}/61qxTxjJQNL._AC_UL320_.jpg`, rating: 4.7, reviews: 134, prime: true },
+    { name: 'Optoma ZU820TNL 8,800 Lumen WUXGA', price: '$5,499.00', img: `${AMZ}/61F6VgmU3YL._AC_UL320_.jpg`, rating: 4.6, reviews: 198, prime: true },
+  ],
+  interactiveLCD: [
+    { name: 'Optoma Creative Touch 5 - 86" Interactive Display', price: '$4,999.00', img: `${AMZ_BE}/81bZTPvJ6UL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.6, reviews: 234, prime: true, badge: 'NEW' },
+    { name: 'Optoma Creative Touch 5 - 75" Interactive Display', price: '$3,499.00', img: `${AMZ_BE}/41VpYWfjPcL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 189, prime: true },
+    { name: 'Optoma Creative Touch 5 - 65" Interactive Display', price: '$2,499.00', img: `${AMZ_BE}/81G---gYenL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 312, prime: true },
+    { name: 'Optoma Creative Touch 3 - 75" Interactive Display', price: '$2,299.00', img: `${AMZ_BE}/71jucztBiHL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 145, prime: true },
+    { name: 'Optoma Creative Touch 3 - 65" Interactive Display', price: '$1,799.00', img: `${AMZ_BE}/61lJve73IPL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 198, prime: true },
+    { name: 'Optoma IFPD Stand ST05 - Mobile Cart', price: '$499.00', img: `${AMZ_BE}/71UPpvd4pqL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 167, prime: true },
+  ],
+  ledDisplay: [
+    { name: 'Optoma FHDQ130 130" All-in-One dvLED Display', price: '$12,999.00', img: `${AMZ_BE}/71GW+jaJ7jL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.7, reviews: 78, prime: true, badge: 'BEST OF SHOW' },
+    { name: 'Optoma FHDQ163 163" All-in-One dvLED Display', price: '$19,999.00', img: `${AMZ_BE}/71s0wjs5cCL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.8, reviews: 34, prime: true },
+    { name: 'Optoma FHDC135 135" dvLED Flip-chip COB Display', price: '$14,999.00', img: `${AMZ_BE}/71l0y3LV8bL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.7, reviews: 56, prime: true },
+    { name: 'Optoma FHDC108 108" dvLED Flip-chip COB Display', price: '$9,999.00', img: `${AMZ_BE}/7106HapMwtL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.6, reviews: 89, prime: true },
+    { name: 'Optoma LST02 Mobile Cart for dvLED Displays', price: '$599.00', img: `${OPT_ACC}/WBuBgErS5zZNzRhlkvpo299n7eAU9GNIWxW2MTMT.png`, rating: 4.5, reviews: 89, prime: true },
+  ],
+  corporate: [
+    { name: 'Optoma ZW340e WXGA Laser Business Projector', price: '$749.00', img: `${OPT_PROJ}/50530351-fb4e-4abd-8569-38a61ca14639.jpg`, rating: 4.4, reviews: 567, prime: true },
+    { name: 'Optoma Creative Touch 5 - 75" Display', price: '$3,499.00', img: `${AMZ_BE}/41VpYWfjPcL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 189, prime: true },
+    { name: 'Optoma ZU920TNL ProScene WUXGA Laser', price: '$6,499.00', img: `${AMZ}/61qxTxjJQNL._AC_UL320_.jpg`, rating: 4.7, reviews: 134, prime: true },
+    { name: 'Optoma FHDQ130 130" All-in-One LED', price: '$12,999.00', img: `${AMZ_BE}/71GW+jaJ7jL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.7, reviews: 78, prime: true },
+    { name: 'Optoma ZK551 5000 Lumen 4K Laser', price: '$4,999.00', img: `${AMZ}/71QvXcXeDdL._AC_UL320_.jpg`, rating: 4.7, reviews: 189, prime: true },
+    { name: 'Optoma UHZ58LV 4K UHD Laser', price: '$2,499.00', img: `${AMZ}/71562K-kjeL._AC_UL320_.jpg`, rating: 4.6, reviews: 423, prime: true },
+  ],
+  education: [
+    { name: 'Optoma Creative Touch 5 - 86" Display', price: '$4,999.00', img: `${AMZ_BE}/81bZTPvJ6UL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.6, reviews: 234, prime: true },
+    { name: 'Optoma Creative Touch 5 - 75" Display', price: '$3,499.00', img: `${AMZ_BE}/41VpYWfjPcL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 189, prime: true },
+    { name: 'Optoma Creative Touch 5 - 65" Display', price: '$2,499.00', img: `${AMZ_BE}/81G---gYenL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.5, reviews: 312, prime: true },
+    { name: 'Optoma ZW340e WXGA Laser for Classrooms', price: '$749.00', img: `${OPT_PROJ}/50530351-fb4e-4abd-8569-38a61ca14639.jpg`, rating: 4.4, reviews: 567, prime: true },
+    { name: 'Optoma Creative Touch 3 - 75" Interactive', price: '$2,299.00', img: `${AMZ_BE}/71jucztBiHL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 145, prime: true },
+    { name: 'Optoma IFPD Stand - Mobile Cart', price: '$699.00', img: `${AMZ_BE}/71UPpvd4pqL._AC_CR0,0,0,0_SX480_SY360_.jpg`, rating: 4.4, reviews: 167, prime: true },
+  ],
+  accessories: [
+    { name: 'Optoma BX-CTA10 Motorized Short Throw Lens 1.3x Zoom', price: '$2,499.00', img: `${OPT_ACC}/YKwdtrODMZmZmnUQNcVrpDNclzL1Nz3YIIZ2sUh5.jpg`, rating: 4.6, reviews: 67, prime: true },
+    { name: 'Optoma BX-CTA12 Motorized Semi Short Throw Lens', price: '$2,799.00', img: `${OPT_ACC}/06nfyp2ZV0ohwqwbPPJCtI8Hv2qsE9MPszVvbhaW.jpg`, rating: 4.7, reviews: 45, prime: true },
+    { name: 'Optoma BX-CTA28 Motorized Ultra Short Throw Lens', price: '$3,299.00', img: `${OPT_ACC}/cXw9bL6GFSom9Zb1OLi2JhSCf3MUkON88w3erYeH.jpg`, rating: 4.6, reviews: 38, prime: true },
+    { name: 'Optoma BX-CTA08 Motorized Short Throw Lens', price: '$2,299.00', img: `${OPT_ACC}/KOJ3sBTlmHkpit6j1MfXaBwiKWdXJjMlyPDpf0AF.jpg`, rating: 4.5, reviews: 52, prime: true },
+    { name: 'Optoma BX-CTADOME Dome Lens for Immersive Projection', price: '$4,999.00', img: `${OPT_ACC}/VPCi5jGx9dnZqMXn2IlgehCPWqxyN26cO9aCzQFV.jpg`, rating: 4.8, reviews: 23, prime: true, badge: 'PRO' },
+    { name: 'Optoma LST02 Mobile Cart for ProScene dvLED Displays', price: '$599.00', img: `${OPT_ACC}/WBuBgErS5zZNzRhlkvpo299n7eAU9GNIWxW2MTMT.png`, rating: 4.5, reviews: 89, prime: true },
+    { name: 'Optoma ST05 Mobile Cart for Interactive Displays', price: '$499.00', img: `${OPT_ACC}/9303e18b-2726-448d-a640-b2503afbe7b6.jpg`, rating: 4.4, reviews: 134, prime: true },
+    { name: 'Optoma AZ932-HNG Ceiling Mount Kit', price: '$149.00', img: `${OPT_ACC}/5UochIOEFczRJVFfB7xGhYALFQfDRrdK9t3REopr.jpg`, rating: 4.4, reviews: 456, prime: true },
+    { name: 'Optoma OMPC-i7 Slot-in PC Module', price: '$799.00', img: `${OPT_ACC}/011f93a3-f0df-4af6-82fd-f9e8a912393b.jpg`, rating: 4.5, reviews: 89, prime: true },
+    { name: 'Optoma ZD302 DLP Link Active Shutter 3D Glasses', price: '$79.00', img: `Amazon.com_ Optoma_ Parts & Accessories_files/51t8neM+OuL._AC_UL320_.jpg`, rating: 4.3, reviews: 91, prime: true },
+    { name: 'Optoma BL-FP180F P-VIP 180W Projector Lamp', price: '$129.00', img: `Amazon.com_ Optoma_ Parts & Accessories_files/61t4tqX3xRL._AC_UL320_.jpg`, rating: 5.0, reviews: 1, prime: true },
+    { name: 'Optoma Universal Carry Bag', price: '$49.00', img: `${OPT_ACC}/c886fe20-1837-44ff-b401-6c65161a31f6.jpg`, rating: 4.3, reviews: 234, prime: true },
+  ],
+};
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER HELPERS
+// ═══════════════════════════════════════════════════════════════
+function stars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  return '&#9733;'.repeat(full) + (half ? '&#9734;' : '') + '&#9734;'.repeat(5 - full - half);
+}
+
+function productCard(p, delay = 0) {
+  return `
+    <div class="product-card reveal reveal-delay-${delay % 6}">
+      ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%23f0f0f0%22 width=%22200%22 height=%22200%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23999%22>Optoma</text></svg>'">
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">${stars(p.rating)}</span>
+          <span class="rating-count">${p.reviews.toLocaleString()}</span>
+        </div>
+        <div class="product-price">${p.price}${p.was ? `<span class="was">${p.was}</span>` : ''}</div>
+        ${p.prime ? '<div class="prime-badge">&#10003; prime</div>' : ''}
+      </div>
+    </div>`;
+}
+
+function productGrid(products) {
+  return `<div class="product-grid">${products.map((p, i) => productCard(p, i)).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PAGE RENDERERS
+// ═══════════════════════════════════════════════════════════════
+
+function renderHome() {
+  return `
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <video class="hero-video" autoplay muted loop playsinline poster="${OPT}/Cqj2g4CvpqVjiV5HQuKIDZL0YXosWyYmwJWuSlpZ.jpg">
+          <source src="videos/hd-clip3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <img src="${OPT}/logo-optoma.svg" alt="Optoma" class="hero-logo" onerror="this.style.display='none'">
+        <h1 class="hero-tagline">Optoma <span class="highlight">for Business</span></h1>
+        <div class="hero-cta">
+          <a href="#projectors" class="btn btn-primary">Shop Business Projectors</a>
+          <a href="#solutions" class="btn btn-outline">Explore Solutions</a>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span></span>
+        <p>Scroll</p>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-item reveal"><div class="stat-number" data-count="30">0</div><div class="stat-label">Years of Innovation</div></div>
+        <div class="stat-item reveal reveal-delay-1"><div class="stat-number" data-count="500">0</div><div class="stat-label">Thousand+ Projectors Sold</div></div>
+        <div class="stat-item reveal reveal-delay-2"><div class="stat-number">#1</div><div class="stat-label">DLP Projector Brand</div></div>
+        <div class="stat-item reveal reveal-delay-3"><div class="stat-number" data-count="100">0</div><div class="stat-label">Countries Worldwide</div></div>
+      </div>
+    </div>
+
+    <!-- BANNER CAROUSEL - BUSINESS FOCUSED -->
+    <section class="carousel-section">
+      <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide" style="background-image:url('${OPT}/8Ol91Ti2BSLToaIZZEmYWeOYDntTEFG5wejzxuO8.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">Bright &amp; Built to Last</div><div class="slide-caption-desc">ProScene WUXGA Laser Projectors &mdash; 9,800 and 8,800 Lumens of maintenance-free, brilliant projection for boardrooms and large venues.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT}/CLQiZZ8DlwRmiksNZcQaPnoKNC0e3GHZAz2d0vbi.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">Creative Touch Interactive Displays</div><div class="slide-caption-desc">65" - 86" interactive displays with built-in whiteboard, cloud storage, and Google Play Store. Perfect for classrooms and meeting rooms.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT}/SUi9JgScRuMnIz6AeSrcZ77lXQAlBzZAsawMQsST.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">ProScene LED Series</div><div class="slide-caption-desc">All-In-One direct view LED (dvLED) Flip-chip COB displays for stunning, seamless visual impact in lobbies, boardrooms, and venues.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT}/YPEY4JJF3TdBrgEI30atQkT4lc2geR1yD6Y9qJNS.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">4K UHD+ ProScene Projection</div><div class="slide-caption-desc">The ProScene ZK1320 &amp; ZK1120 interchangeable lens laser projectors deliver 13,500 and 11,000 lumens for vibrant, professional performance.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT}/e6ecNr6EMl6wzo9EBKSl4w5wIwqD293OFOeZ3695.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">House of Worship Solutions</div><div class="slide-caption-desc">Share praise songs, whiteboard Sunday School lessons, or livestream prayer service. Optoma&rsquo;s Pro AV solutions are tuned to House of Worship needs.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT_CORP}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">Corporate Solutions</div><div class="slide-caption-desc">From huddle rooms to auditoriums, Optoma delivers award-winning projection and display technology that elevates every presentation.</div></div>
+        </div>
+        <div class="carousel-slide" style="background-image:url('${OPT_EDU}/jsn99jdYiNdbOaZ5tzatcEwrzTPKhNEn3fo1xVXk.jpg')">
+          <div class="slide-caption"><div class="slide-caption-title">Education Solutions</div><div class="slide-caption-desc">Make lessons more engaging with interactive displays, bright laser projectors, and collaborative tools designed for K-12 and higher education.</div></div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- FEATURED BUSINESS PRODUCTS -->
+    <section class="section">
+      <div class="reveal">
+        <div class="section-label">Best Sellers for Business</div>
+        <h2 class="section-title">Most Popular Business Products</h2>
+        <p class="section-desc">The projectors and displays trusted by corporations, educators, houses of worship, and venues worldwide.</p>
+      </div>
+      ${productGrid(PRODUCTS.featured)}
+    </section>
+
+    <!-- BRAND STORY - CREATIVE TOUCH SPOTLIGHT -->
+    <section class="section">
+      <div class="brand-story">
+        <div class="brand-story-img reveal">
+          <img src="${OPT_LCD}/gnNSr9DuDb2l020pnjR7ZZYIyPFmVsqyof6uWtT3.jpg" alt="Optoma Creative Touch" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg)">
+        </div>
+        <div class="brand-story-content reveal reveal-delay-2">
+          <div class="section-label">Featured</div>
+          <h2 class="section-title">Creative Touch 5 Interactive Displays</h2>
+          <p class="brand-story-text">Transform meetings and classrooms with 65" to 86" interactive touchscreen displays. Built-in digital whiteboard, Google EDLA certification, cloud storage, and wireless screen sharing. Collaborate in real-time from anywhere.</p>
+          <div style="margin-bottom:24px">
+            <span class="stars" style="color:#FFA41C;font-size:16px">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span style="color:#007185;font-size:14px;margin-left:6px">234 ratings</span>
+          </div>
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--optoma-blue);margin-bottom:8px">From $2,499.00</div>
+          <div class="prime-badge" style="margin-bottom:24px;display:inline-flex">&#10003; prime</div>
+          <br>
+          <a href="#interactive-lcd" class="btn btn-primary">Shop Creative Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTOMA FOR BUSINESS VIDEO -->
+    <section class="video-section">
+      <div style="text-align:center;margin-bottom:40px" class="reveal">
+        <div class="section-label">Optoma for Business</div>
+        <h2 class="section-title" style="max-width:100%">Professional AV Solutions</h2>
+        <p class="section-desc" style="max-width:700px;margin:0 auto 40px">From boardrooms to classrooms, houses of worship to large venues &mdash; Optoma delivers award-winning projection and display technology for every professional environment.</p>
+      </div>
+      <div class="video-container reveal reveal-delay-2">
+        <video autoplay muted loop playsinline poster="${OPT}/Cqj2g4CvpqVjiV5HQuKIDZL0YXosWyYmwJWuSlpZ.jpg">
+          <source src="videos/hd-clip2.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- PROMO BLOCKS - BUSINESS ONLY -->
+    <section class="section">
+      <div class="reveal">
+        <div class="section-label">Explore</div>
+        <h2 class="section-title">Business Solutions by Industry</h2>
+      </div>
+      <div class="category-grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+        <a href="#corporate" class="category-tile reveal reveal-delay-1" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT_CORP}/dhbFKVTChb8sCePfmOIDk0sgHLhqTeigDRWcvWHz.jpg" alt="Corporate" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Corporate</div>
+            <div class="category-tile-count">Boardrooms &bull; Conference Rooms &bull; Training Centers</div>
+          </div>
+        </a>
+        <a href="#education" class="category-tile reveal reveal-delay-2" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT_CORP}/TQHdOq5EdKqQiUkuTCc7wKRxG5KISuEW4hvM3H6f.jpg" alt="Education" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Education</div>
+            <div class="category-tile-count">K-12 &bull; Higher Ed &bull; Training Facilities</div>
+          </div>
+        </a>
+        <a href="#house-of-worship" class="category-tile reveal reveal-delay-3" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT}/e6ecNr6EMl6wzo9EBKSl4w5wIwqD293OFOeZ3695.jpg" alt="House of Worship" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">House of Worship</div>
+            <div class="category-tile-count">Bring content to life &amp; make worship more engaging</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="features-strip">
+      <div class="feature-item reveal"><div class="feature-icon" style="font-size:13px;font-family:var(--font-display);font-weight:800;color:var(--optoma-blue)">4K</div><div class="feature-label">4K UHD</div></div>
+      <div class="feature-item reveal reveal-delay-1"><div class="feature-icon" style="font-size:20px;color:var(--optoma-blue)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div><div class="feature-label">Laser Technology</div></div>
+      <div class="feature-item reveal reveal-delay-2"><div class="feature-icon" style="font-size:20px;color:var(--optoma-blue)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 8l3 3-3 3"/><line x1="13" y1="14" x2="17" y2="14"/></svg></div><div class="feature-label">Interactive Touch</div></div>
+      <div class="feature-item reveal reveal-delay-3"><div class="feature-icon" style="font-size:20px;color:var(--optoma-blue)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="22" height="14" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/><rect x="6" y="7" width="4" height="3" rx="0.5"/><rect x="14" y="7" width="4" height="3" rx="0.5"/></svg></div><div class="feature-label">dvLED Displays</div></div>
+      <div class="feature-item reveal reveal-delay-4"><div class="feature-icon" style="font-size:13px;font-family:var(--font-display);font-weight:800;color:var(--optoma-blue)">30K</div><div class="feature-label">30,000hr Life</div></div>
+    </div>
+
+    <!-- SHOP BY CATEGORY - BUSINESS ONLY -->
+    <section class="section">
+      <div class="reveal">
+        <h2 class="section-title" style="font-size:2.2rem">Shop by Category</h2>
+      </div>
+      <div class="category-grid" style="grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <a href="#projectors" class="category-tile reveal reveal-delay-1" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT}/2LiBcmmJz7ZHzAFkub1ohswSxYZHncRf3D2MrOLr.jpg" alt="Business Projectors" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Business Projectors</div>
+            <div class="category-tile-count">Laser &bull; ProScene &bull; 4K UHD</div>
+          </div>
+        </a>
+        <a href="#displays" class="category-tile reveal reveal-delay-2" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT}/CLQiZZ8DlwRmiksNZcQaPnoKNC0e3GHZAz2d0vbi.jpg" alt="Displays" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Displays</div>
+            <div class="category-tile-count">Creative Touch Interactive &bull; ProScene LED</div>
+          </div>
+        </a>
+        <a href="#solutions" class="category-tile reveal reveal-delay-3" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT}/Cqj2g4CvpqVjiV5HQuKIDZL0YXosWyYmwJWuSlpZ.jpg" alt="Solutions" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Solutions</div>
+            <div class="category-tile-count">Corporate &bull; Education &bull; House of Worship</div>
+          </div>
+        </a>
+        <a href="#accessories" class="category-tile reveal reveal-delay-4" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT_ACC}/95cecec1-282f-414a-ab4e-beb73d265b97.jpg" alt="Accessories" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Accessories</div>
+            <div class="category-tile-count">Lenses &bull; Mounts &bull; Carts &bull; PC Modules</div>
+          </div>
+        </a>
+        <a href="#led-display" class="category-tile reveal reveal-delay-5" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT_LFD}/nErNNJvuFIrI1dkfTxXlhfUjQRtIgHZfpm847c3W.jpg" alt="ProScene LED" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">ProScene LED</div>
+            <div class="category-tile-count">108" to 163" dvLED Displays</div>
+          </div>
+        </a>
+        <a href="#deals" class="category-tile reveal reveal-delay-6" style="aspect-ratio:4/3;border-radius:var(--radius-lg)">
+          <img src="${OPT}/csGd5bxaBnaAellixJelDFtquHo1byU4rwaKYlIF.jpg" alt="Business Deals" loading="lazy">
+          <div class="category-tile-overlay">
+            <div class="category-tile-title">Business Deals</div>
+            <div class="category-tile-count">Volume Pricing &bull; Limited-Time Offers</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  `;
+}
+
+// CATEGORY PAGE TEMPLATE
+function renderCategoryPage(title, subtitle, bannerImg, products, breadcrumb, extras) {
+  extras = extras || {};
+  return `
+    <div class="page-banner" style="background-image:url('${bannerImg}')">
+      <div class="page-banner-overlay"></div>
+      <div class="page-banner-content">
+        <h1 class="page-banner-title">${title}</h1>
+        <p class="page-banner-sub">${subtitle}</p>
+      </div>
+    </div>
+    <div class="breadcrumb">
+      <a href="#home">Home</a><span class="sep">&#8250;</span>${breadcrumb || title}
+    </div>
+    ${extras.video ? `
+    <section class="video-section">
+      <div style="text-align:center;margin-bottom:40px" class="reveal">
+        <div class="section-label">${title} in Action</div>
+        <h2 class="section-title" style="max-width:100%">See the Products in Use</h2>
+      </div>
+      <div class="video-container reveal reveal-delay-2">
+        <video autoplay muted loop playsinline>
+          <source src="${extras.video}" type="video/mp4">
+        </video>
+      </div>
+    </section>` : ''}
+    <section class="section">
+      <div class="reveal">
+        <div class="section-label">${title}</div>
+        <h2 class="section-title">${subtitle}</h2>
+        <p class="section-desc">Discover our complete range of ${title.toLowerCase()} products. Every solution engineered for stunning visual performance and reliability.</p>
+      </div>
+      ${productGrid(products)}
+    </section>
+    ${extras.lifestyle ? `
+    <section class="section" style="padding-top:0">
+      <div class="reveal">
+        <div class="section-label">In the Field</div>
+        <h2 class="section-title">${title} in Action</h2>
+      </div>
+      <div class="category-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px;">
+        ${extras.lifestyle.map((img, i) => `
+          <div class="category-tile reveal reveal-delay-${i+1}" style="aspect-ratio:1;border-radius:var(--radius-md)">
+            <img src="${img.src}" alt="${img.alt || title}" loading="lazy">
+            <div class="category-tile-overlay">
+              <div class="category-tile-title">${img.caption || ''}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PAGE DEFINITIONS - BUSINESS ONLY
+// ═══════════════════════════════════════════════════════════════
+const PAGES = {
+  home: renderHome,
+
+  projectors: () => renderCategoryPage(
+    'Business Projectors', 'Professional Laser Projection for Every Space',
+    `${AMZ}/cbc008fc-9be7-4061-a357-aba43ee16517._CR0,0,3000,600_SX1500_.jpg`,
+    [...PRODUCTS.laser],
+    null,
+    { lifestyle: [
+        { src: `${OPT_CORP}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg`, caption: 'Conference Room' },
+        { src: `${OPT}/maAByPZBV6zP2HilA8EgQ4MOEyZ5AeCj97XXZ7y3.jpg`, caption: 'Meeting Room' },
+        { src: `${OPT}/rdu0lsuvCpQ15QxJJVCy1hh1tVbVY0RtQF1v8KKB.jpg`, caption: 'Auditorium' },
+      ]
+    }
+  ),
+
+  laser: () => renderCategoryPage(
+    'Laser Projectors', 'Bright & Built to Last',
+    `${AMZ}/470622fe0eb159681b1cae081cabaa85.w3000.h1400._CR100,0,2800,1400_SX750_SY375_.png`,
+    PRODUCTS.laser,
+    '<a href="#projectors">Business Projectors</a><span class="sep">&#8250;</span>Laser',
+    { lifestyle: [
+        { src: `${OPT}/maAByPZBV6zP2HilA8EgQ4MOEyZ5AeCj97XXZ7y3.jpg`, caption: 'Conference Room' },
+        { src: `${OPT}/rdu0lsuvCpQ15QxJJVCy1hh1tVbVY0RtQF1v8KKB.jpg`, caption: 'Auditorium' },
+        { src: `${OPT}/KlmfR7kCMnql3fumRtqJ9c3BWpICtF2pa74fJeHq.jpg`, caption: 'Venue Installation' },
+      ]
+    }
+  ),
+
+  proscene: () => renderCategoryPage(
+    'ProScene Installation', 'High-Brightness Professional Solutions',
+    `${AMZ}/75306bd576bd7fc8b9041edd189fdef3.w3000.h1400._CR200,0,2800,1400_SX750_SY375_.png`,
+    PRODUCTS.proScene,
+    '<a href="#projectors">Business Projectors</a><span class="sep">&#8250;</span>ProScene',
+    { lifestyle: [
+        { src: `${OPT}/YPEY4JJF3TdBrgEI30atQkT4lc2geR1yD6Y9qJNS.jpg`, caption: 'Auditorium' },
+        { src: `${OPT}/wFpVWzES0dtVWvcpr3Pslz5RmGwhvpIRpF6qh59o.jpg`, caption: 'Large Venue' },
+        { src: `${OPT}/8Ol91Ti2BSLToaIZZEmYWeOYDntTEFG5wejzxuO8.jpg`, caption: 'Worship Installation' },
+      ]
+    }
+  ),
+
+  displays: () => renderCategoryPage(
+    'Displays', 'Interactive & LED Display Solutions',
+    `${OPT_LFD}/YIxKk9JAd7emMs8aD8NGjKPfdQzw5NLV795IRpeB.jpg`,
+    [...PRODUCTS.interactiveLCD, ...PRODUCTS.ledDisplay],
+    null,
+    { video: 'videos/hd-clip2.mp4',
+      lifestyle: [
+        { src: `${OPT_LCD}/gnNSr9DuDb2l020pnjR7ZZYIyPFmVsqyof6uWtT3.jpg`, caption: 'Classroom Learning' },
+        { src: `${OPT_LFD}/nErNNJvuFIrI1dkfTxXlhfUjQRtIgHZfpm847c3W.jpg`, caption: 'Boardroom LED' },
+        { src: `${OPT_LFD}/5gctPRSXhOqw674t9OYsJdniv7kszDF4mr9XdnbB.jpg`, caption: 'Digital Signage' },
+      ]
+    }
+  ),
+
+  'interactive-lcd': () => renderCategoryPage(
+    'Creative Touch Interactive', 'Engage, Collaborate, Inspire',
+    `${OPT_LCD}/gnNSr9DuDb2l020pnjR7ZZYIyPFmVsqyof6uWtT3.jpg`,
+    PRODUCTS.interactiveLCD,
+    '<a href="#displays">Displays</a><span class="sep">&#8250;</span>Creative Touch',
+    { video: 'videos/hd-clip2.mp4',
+      lifestyle: [
+        { src: `${OPT_LCD}/ahbY9wRuQNFteDjqY8fy14wHL8gEbYbi8lxAx9eb.jpg`, caption: 'Touch Interface' },
+        { src: `${OPT_LCD}/ehGB3RArEDQ3pkJoVDcZfBUNWGLs6kwYtE1DTj2s.jpg`, caption: 'Team Collaboration' },
+        { src: `${OPT_LCD}/hljaoPvKXn3u7V7x8DW0hEFY52MRoDexIfNTdk15.jpg`, caption: 'Interactive Whiteboard' },
+      ]
+    }
+  ),
+
+  'led-display': () => renderCategoryPage(
+    'ProScene LED Displays', 'Award-Winning dvLED Technology',
+    `${OPT_LFD}/nErNNJvuFIrI1dkfTxXlhfUjQRtIgHZfpm847c3W.jpg`,
+    PRODUCTS.ledDisplay,
+    '<a href="#displays">Displays</a><span class="sep">&#8250;</span>ProScene LED',
+    { video: 'videos/hd-clip4.mp4',
+      lifestyle: [
+        { src: `${OPT_LFD}/YIxKk9JAd7emMs8aD8NGjKPfdQzw5NLV795IRpeB.jpg`, caption: 'ProScene Boardroom' },
+        { src: `${OPT_LFD}/5gctPRSXhOqw674t9OYsJdniv7kszDF4mr9XdnbB.jpg`, caption: 'Digital Signage' },
+        { src: `${OPT}/SUi9JgScRuMnIz6AeSrcZ77lXQAlBzZAsawMQsST.jpg`, caption: 'Lobby Display' },
+      ]
+    }
+  ),
+
+  solutions: () => renderCategoryPage(
+    'Solutions', 'Tailored AV Solutions for Every Industry',
+    `${AMZ_BE}/6654fa590c491e5aea1bce77a2a19c51.w6000.h4000._SL5000_CR0,0,5000,3333_SX1500_.jpg`,
+    [...PRODUCTS.corporate, ...PRODUCTS.education.slice(0, 2)],
+    null,
+    { lifestyle: [
+        { src: `${OPT_CORP}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg`, caption: 'Corporate' },
+        { src: `${OPT_EDU}/jsn99jdYiNdbOaZ5tzatcEwrzTPKhNEn3fo1xVXk.jpg`, caption: 'Education' },
+        { src: `${OPT}/8Ol91Ti2BSLToaIZZEmYWeOYDntTEFG5wejzxuO8.jpg`, caption: 'House of Worship' },
+      ]
+    }
+  ),
+
+  corporate: () => renderCategoryPage(
+    'Corporate Solutions', 'Elevate Every Presentation',
+    `${OPT_CORP}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg`,
+    PRODUCTS.corporate,
+    '<a href="#solutions">Solutions</a><span class="sep">&#8250;</span>Corporate',
+    { video: 'videos/hd-clip2.mp4',
+      lifestyle: [
+        { src: `${OPT_CORP}/jsn99jdYiNdbOaZ5tzatcEwrzTPKhNEn3fo1xVXk.jpg`, caption: 'Boardroom' },
+        { src: `${OPT_CORP}/NWYCVhrUZmUGarXthgAUNgmWMs1ILPdjBBCnlcBv.jpg`, caption: 'Meeting Room' },
+        { src: `${OPT_CORP}/nhan46JiZrMSlmSubXWT1d832QNDgSxAR5vimqQm.jpg`, caption: 'Training Center' },
+      ]
+    }
+  ),
+
+  education: () => renderCategoryPage(
+    'Education Solutions', 'Make Lessons More Engaging',
+    `${OPT_EDU}/jsn99jdYiNdbOaZ5tzatcEwrzTPKhNEn3fo1xVXk.jpg`,
+    PRODUCTS.education,
+    '<a href="#solutions">Solutions</a><span class="sep">&#8250;</span>Education',
+    { lifestyle: [
+        { src: `${OPT_EDU}/oX9ME7EZXrKF8lZEX1jZOWzYdGkgBQp0BITS2lIa.jpg`, caption: 'K-12 Classroom' },
+        { src: `${OPT_EDU}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg`, caption: 'Lecture Hall' },
+        { src: `${OPT_EDU}/NWYCVhrUZmUGarXthgAUNgmWMs1ILPdjBBCnlcBv.jpg`, caption: 'Training Room' },
+      ]
+    }
+  ),
+
+  'house-of-worship': () => renderCategoryPage(
+    'House of Worship', 'Inspire with Immersive Visuals',
+    `${OPT}/8Ol91Ti2BSLToaIZZEmYWeOYDntTEFG5wejzxuO8.jpg`,
+    [...PRODUCTS.proScene, ...PRODUCTS.laser.slice(0, 2)],
+    '<a href="#solutions">Solutions</a><span class="sep">&#8250;</span>House of Worship',
+    { lifestyle: [
+        { src: `${OPT}/e6ecNr6EMl6wzo9EBKSl4w5wIwqD293OFOeZ3695.jpg`, caption: 'Sanctuary' },
+        { src: `${OPT}/8Ol91Ti2BSLToaIZZEmYWeOYDntTEFG5wejzxuO8.jpg`, caption: 'Stage Visuals' },
+        { src: `${OPT}/2LiBcmmJz7ZHzAFkub1ohswSxYZHncRf3D2MrOLr.jpg`, caption: 'Congregation View' },
+      ]
+    }
+  ),
+
+  accessories: () => renderCategoryPage(
+    'Accessories', 'Lenses, Mounts, Carts & More',
+    `Amazon.com_ Optoma_ Parts & Accessories_files/b18f59063d7859ecda761663e3169e97.w4000.h2818._CR0,0,4000,2818_SX1500_.jpg`,
+    PRODUCTS.accessories,
+    null,
+    { lifestyle: [
+        { src: `${OPT_ACC}/YKwdtrODMZmZmnUQNcVrpDNclzL1Nz3YIIZ2sUh5.jpg`, caption: 'Interchangeable Lenses' },
+        { src: `${OPT_ACC}/5UochIOEFczRJVFfB7xGhYALFQfDRrdK9t3REopr.jpg`, caption: 'Ceiling Mounts' },
+        { src: `${OPT_ACC}/VPCi5jGx9dnZqMXn2IlgehCPWqxyN26cO9aCzQFV.jpg`, caption: 'Dome Lens' },
+      ]
+    }
+  ),
+
+  deals: () => {
+    const dealProducts = PRODUCTS.featured.map(p => ({
+      ...p,
+      was: '$' + (parseFloat(p.price.replace(/[$,]/g,'')) * 1.25).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
+    }));
+    return renderCategoryPage(
+      'Business Deals', 'Volume Pricing & Limited Time Offers',
+      `${AMZ}/f5678c1fd38572867abbd27eb6831ef9.w3000.h1400._CR100,0,2800,1400_SX750_SY375_.png`,
+      dealProducts,
+      null,
+      { lifestyle: [
+          { src: `${OPT_CORP}/giUufMh482ccVTfewSVm8T9xbxPbhVhAcbPkmUdV.jpg`, caption: 'Corporate Setup' },
+          { src: `${OPT_LCD}/gnNSr9DuDb2l020pnjR7ZZYIyPFmVsqyof6uWtT3.jpg`, caption: 'Interactive Classroom' },
+          { src: `${AMZ_BE}/39777a36-a867-4b19-8dc6-f1603444de89._CR0,0,1500,844_SX750_SY750_.jpg`, caption: 'Creative Touch' },
+        ]
+      }
+    );
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════
+// ROUTER
+// ═══════════════════════════════════════════════════════════════
+const container = document.getElementById('page-content');
+let currentCarouselInterval;
+
+function navigate() {
+  const hash = (location.hash || '#home').slice(1);
+  const renderer = PAGES[hash] || PAGES.home;
+
+  container.classList.add('fade-out');
+
+  setTimeout(() => {
+    const html = typeof renderer === 'function' ? renderer() : renderer;
+    container.innerHTML = html;
+    container.classList.remove('fade-out');
+    window.scrollTo({ top: 0 });
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const page = item.dataset.page || item.querySelector('a')?.getAttribute('href')?.slice(1);
+      item.classList.toggle('active', page === hash);
+    });
+
+    initReveal();
+    initCounters();
+    if (hash === 'home') initCarousel();
+  }, 250);
+}
+
+window.addEventListener('hashchange', navigate);
+window.addEventListener('load', navigate);
+
+// ═══════════════════════════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════════════════════════
+function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COUNTER ANIMATION
+// ═══════════════════════════════════════════════════════════════
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = 'true';
+        const target = parseInt(entry.target.dataset.count);
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          entry.target.textContent = Math.round(current) + (target > 10 ? '+' : '');
+        }, 30);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => observer.observe(c));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CAROUSEL
+// ═══════════════════════════════════════════════════════════════
+function initCarousel() {
+  clearInterval(currentCarouselInterval);
+  const track = document.getElementById('carousel-track');
+  const dotsContainer = document.getElementById('carousel-dots');
+  if (!track || !dotsContainer) return;
+
+  const slides = track.querySelectorAll('.carousel-slide');
+  const total = slides.length;
+  let current = 0;
+
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(i) {
+    current = i;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsContainer.querySelectorAll('.carousel-dot').forEach((d, idx) => {
+      d.classList.toggle('active', idx === current);
+    });
+  }
+
+  currentCarouselInterval = setInterval(() => {
+    goTo((current + 1) % total);
+  }, 4000);
+}
+</script>
+</body>
+</html>
